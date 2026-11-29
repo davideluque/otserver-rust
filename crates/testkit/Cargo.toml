@@ -1,0 +1,14 @@
+[package]
+name = "otserver-testkit"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Shared helpers for the tests of the otserver crates. Not part of any server."
+publish = false
+
+[dependencies]
+otserver-pathfinding = { path = "../pathfinding" }
+proptest = "1"
+
+[lints]
+workspace = true

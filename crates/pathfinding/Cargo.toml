@@ -5,5 +5,9 @@ edition.workspace = true
 rust-version.workspace = true
 description = "Walking route search on a grid of walk costs."
 
+[dev-dependencies]
+otserver-testkit = { path = "../testkit" }
+proptest = "1"
+
 [lints]
 workspace = true

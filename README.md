@@ -17,7 +17,9 @@ The first supported protocol version is Tibia 7.6.
 | `crates/pathfinding` | Walking route search on a grid of walk costs. Safe Rust, no server types. |
 | `crates/ffi` | The C interface to the crates above, built as `libotserver_ffi.a`. The only crate with `unsafe`. |
 | `include/otserver.h` | The same interface declared for C and C++. |
+| `crates/testkit` | Shared test helpers: maps drawn as text, route checks, a slow reference answer. |
 | `tests/parity` | C++ transcriptions of the code being replaced, compared with the Rust result. |
+| `tests/c` | A strict C program that checks the header against the library. |
 | `apps/game-server` | The future all-Rust server. |
 
 ## Using it from a C++ server
@@ -84,9 +86,9 @@ the 7.6 server's algorithm on 20,000 random maps.
 ## Development
 
 ```
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
-./scripts/parity.sh
+./scripts/check.sh
 ```
 
-Conventions are in [`CLAUDE.md`](CLAUDE.md).
+runs everything CI runs: format, lint, the Rust tests, the C interface check
+and the parity checks. [`docs/testing.md`](docs/testing.md) describes the kinds
+of test and what a new piece needs. Conventions are in [`CLAUDE.md`](CLAUDE.md).

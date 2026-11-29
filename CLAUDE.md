@@ -32,11 +32,19 @@ that the all-Rust server in `apps/game-server` will use directly later.
   over from C++ code comes with a check in `tests/parity` against a
   transcription of that code.
 
+## Tests
+
+Every piece comes with tests; the kinds, where each goes and the shared helpers
+in `crates/testkit` are described in [`docs/testing.md`](docs/testing.md). Read
+it before adding a crate or a C entry point.
+
+- A bug report becomes a scenario test with the map drawn as text.
+- Commit `proptest-regressions` files.
+- Never weaken or delete a test to make a change pass. If a test is wrong, say
+  why in the pull request.
+
 ## Before opening a pull request
 
 ```
-cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-./scripts/parity.sh
+./scripts/check.sh
 ```
