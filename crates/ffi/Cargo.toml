@@ -1,0 +1,16 @@
+[package]
+name = "otserver-ffi"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "C interface to the otserver crates, for servers written in C or C++."
+
+[lib]
+name = "otserver_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+otserver-pathfinding = { path = "../pathfinding" }
+
+[lints]
+workspace = true
