@@ -64,7 +64,7 @@ pub unsafe extern "C" fn otserver_find_path(
     // SAFETY: the caller upholds this function's contract, which is the same.
     unsafe {
         find_path_with(
-            &SearchRules::MODERN,
+            &SearchRules::new(),
             cells,
             (width, height),
             Point::new(from_x, from_y),

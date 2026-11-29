@@ -10,8 +10,11 @@ that the all-Rust server in `apps/game-server` will use directly later.
 
 - **Generic names.** Nothing is named after a particular server distribution.
   Crates are `otserver-*`, exported C symbols are `otserver_*`.
-- **Modern by default.** Write for current stable Rust (edition 2024) and for
-  how the game should work, not for how an old server happened to do it.
+- **The current way has no special name.** Write for current stable Rust
+  (edition 2024) and for how the game should work, not for how an old server
+  happened to do it. The default function, type or constant carries no
+  qualifier such as `modern`: it is `find_path`, not `find_path_modern`.
+  Only the exceptions are named, as the next rule says.
 - **Version-specific behaviour is named for its version.** If something exists
   only to match one protocol version, it gets its own small function, constant
   or module with the version in its name (`tibia_7_6`, `_7_6`), and a comment

@@ -183,7 +183,7 @@ mod tests {
         ];
         let grid = CostGrid::new(&cells, 5, 3).unwrap();
         let (from, to) = (Point::new(0, 0), Point::new(4, 0));
-        let steps = find_path(&grid, from, to, &SearchRules::MODERN).unwrap();
+        let steps = find_path(&grid, from, to, &SearchRules::new()).unwrap();
         assert_eq!(walk(from, &steps), to);
         let mut at = from;
         for step in &steps {
@@ -206,7 +206,7 @@ mod tests {
             &grid,
             Point::new(0, 1),
             Point::new(2, 1),
-            &SearchRules::MODERN,
+            &SearchRules::new(),
         )
         .unwrap();
         assert_ne!(steps, [Direction::East, Direction::East]);
@@ -220,7 +220,7 @@ mod tests {
                 &grid,
                 Point::new(0, 0),
                 Point::new(1, 0),
-                &SearchRules::MODERN
+                &SearchRules::new()
             ),
             None
         );
@@ -231,7 +231,7 @@ mod tests {
                 &grid,
                 Point::new(0, 0),
                 Point::new(2, 0),
-                &SearchRules::MODERN
+                &SearchRules::new()
             ),
             None
         );
@@ -242,7 +242,7 @@ mod tests {
         let grid = CostGrid::new(&[0], 1, 1).unwrap();
         let here = Point::new(0, 0);
         assert_eq!(
-            find_path(&grid, here, here, &SearchRules::MODERN),
+            find_path(&grid, here, here, &SearchRules::new()),
             Some(Vec::new())
         );
     }
@@ -255,7 +255,7 @@ mod tests {
                 &grid,
                 Point::new(-1, 0),
                 Point::new(1, 0),
-                &SearchRules::MODERN
+                &SearchRules::new()
             ),
             None
         );
@@ -264,14 +264,14 @@ mod tests {
                 &grid,
                 Point::new(0, 0),
                 Point::new(2, 0),
-                &SearchRules::MODERN
+                &SearchRules::new()
             ),
             None
         );
     }
 
     #[test]
-    fn the_7_6_limits_give_up_where_modern_rules_keep_going() {
+    fn the_7_6_limits_give_up_where_the_default_rules_keep_going() {
         // A wall across a 31 x 31 field with one gap at the bottom. Finding the
         // gap takes far more than 100 expansions.
         let mut cells = vec![0_u8; 31 * 31];
@@ -280,7 +280,7 @@ mod tests {
         }
         let grid = CostGrid::new(&cells, 31, 31).unwrap();
         let (from, to) = (Point::new(0, 0), Point::new(30, 0));
-        let steps = find_path(&grid, from, to, &SearchRules::MODERN).unwrap();
+        let steps = find_path(&grid, from, to, &SearchRules::new()).unwrap();
         assert_eq!(walk(from, &steps), to);
         assert_eq!(find_path(&grid, from, to, &SearchRules::tibia_7_6()), None);
     }

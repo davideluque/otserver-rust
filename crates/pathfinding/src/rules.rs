@@ -16,19 +16,22 @@ pub struct SearchRules {
 }
 
 impl SearchRules {
-    /// The rules to use unless a caller has to match an older server: the
-    /// search is limited only by the size of the grid it is given.
-    pub const MODERN: Self = Self {
-        straight_cost: 10,
-        diagonal_cost: 25,
-        max_expanded: None,
-        max_discovered: None,
-    };
+    /// The rules to use unless a caller has to match a particular protocol
+    /// version: the search is limited only by the size of the grid it is given.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            straight_cost: 10,
+            diagonal_cost: 25,
+            max_expanded: None,
+            max_discovered: None,
+        }
+    }
 
     /// Rules that reproduce the routes of the Tibia 7.6 Open Tibia server.
     ///
     /// That server stops after expanding 100 positions and keeps at most 512
-    /// in memory, so it reports "no path" for routes [`SearchRules::MODERN`]
+    /// in memory, so it reports "no path" for routes [`SearchRules::new`]
     /// would find. Use this only while a 7.6 server must behave exactly as
     /// before, for example when comparing this crate with the code it replaces.
     #[must_use]
@@ -36,13 +39,13 @@ impl SearchRules {
         Self {
             max_expanded: Some(100),
             max_discovered: Some(512),
-            ..Self::MODERN
+            ..Self::new()
         }
     }
 }
 
 impl Default for SearchRules {
     fn default() -> Self {
-        Self::MODERN
+        Self::new()
     }
 }
