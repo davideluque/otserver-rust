@@ -21,5 +21,7 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
         run: cargo test --workspace
-      - name: Parity with the C++ reference
+      - name: C interface
+        run: ./scripts/c-smoke.sh
+      - name: Parity with the C++ references
         run: ./scripts/parity.sh

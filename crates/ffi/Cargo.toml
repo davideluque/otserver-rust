@@ -12,5 +12,9 @@ crate-type = ["staticlib", "rlib"]
 [dependencies]
 otserver-pathfinding = { path = "../pathfinding" }
 
+[dev-dependencies]
+otserver-testkit = { path = "../testkit" }
+proptest = "1"
+
 [lints]
 workspace = true
